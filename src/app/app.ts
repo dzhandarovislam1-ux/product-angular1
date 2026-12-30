@@ -1,4 +1,8 @@
-import { Component, OnDestroy, computed, signal } from '@angular/core';
+import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { MessageType } from './message';
+import { MessageService } from './message.service';
+import { LocalStorageService } from './local-storage.service';
 import { FormsModule } from '@angular/forms';
 import { Collection } from '../collection';
 import { Color } from '../enums/color';
@@ -6,11 +10,25 @@ import './training';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
-  styleUrl: './app.css',
+  imports: [FormsModule, NgTemplateOutlet],
+  styleUrls: ['./app.css', './travel.css'],
   templateUrl: './app.html',
 })
 export class App implements OnDestroy {
+  public readonly messageService = inject(MessageService);
+  public readonly MessageType = MessageType;
+  private readonly storage = inject(LocalStorageService);
+  public readonly destinations = [
+    { title: 'Озеро возле гор', subtitle: 'романтическое приключение', price: 480, rating: '4.9', image: 'photo-1501785888041-af3ef285b470' },
+    { title: 'Ночь в горах', subtitle: 'в компании друзей', price: 500, rating: '4.5', image: 'photo-1519681393784-d120267933ba' },
+    { title: 'Йога в горах', subtitle: 'для тех, кто заботится о себе', price: 230, rating: '5.0', image: 'photo-1500530855697-b586d89ba3ee' },
+  ];
+  public readonly articles = [
+    { title: 'Красивая Италия, какая она в реальности?', image: 'photo-1516483638261-f4dbaf036963', description: 'Итальянские улочки, яркие дома у моря и места, в которые хочется вернуться.', date: '01/04/2023' },
+    { title: 'Долой сомнения! Весь мир открыт для вас!', image: 'photo-1436491865332-7a61a109cc05', description: 'Как решиться на первое путешествие и открыть для себя новые страны.', date: '01/04/2023' },
+    { title: 'Как подготовиться к путешествию в одиночку?', image: 'photo-1488646953014-85cb44e25828', description: 'Что взять с собой и как спланировать маршрут для самостоятельного путешествия.', date: '01/04/2023' },
+    { title: 'Индия … летим?', image: 'photo-1564507592333-c60657eea523', description: 'Приглашаем открыть удивительную Индию и увидеть Тадж-Махал.', date: '01/04/2023' },
+  ];
   public readonly companyName = 'Горный путь';
   public readonly tourTypes = new Collection(['Пешие туры', 'Восхождения', 'Экскурсии']);
   public readonly tourDurations = new Collection([1, 3, 5, 7]);
@@ -130,13 +148,13 @@ export class App implements OnDestroy {
   }
 
   private saveLastVisitDate(): void {
-    localStorage.setItem('lastVisitDate', new Date().toISOString());
+    this.storage.setItem<string>('lastVisitDate', new Date().toISOString());
   }
 
   private saveVisitCount(): void {
-    const storedCount = Number(localStorage.getItem('visitCount'));
+    const storedCount = Number(this.storage.getItem<number>('visitCount'));
     const visitCount = Number.isSafeInteger(storedCount) && storedCount >= 0 ? storedCount : 0;
 
-    localStorage.setItem('visitCount', String(visitCount + 1));
+    this.storage.setItem<number>('visitCount', visitCount + 1);
   }
 }

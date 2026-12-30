@@ -183,5 +183,68 @@
         </div>
       </div>
     </section>
+    <section class="destinations-section" aria-labelledby="destinations-title">
+      <div class="travel-container">
+        <p class="travel-eyebrow">по версии отдыхающих</p>
+        <h2 id="destinations-title" class="travel-heading">Популярные направления</h2>
+        <div class="destination-grid">
+          @for (destination of destinations; track destination.title) {
+            <article class="destination-card">
+              <img [src]="'https://images.unsplash.com/' + destination.image + '?auto=format&fit=crop&w=800&q=85'" [alt]="destination.title" loading="lazy" />
+              <span class="destination-rating"><span aria-hidden="true">★</span> {{ destination.rating }}</span>
+              <div class="destination-caption">
+                <div><h3>{{ destination.title }}</h3><p>{{ destination.subtitle }}</p></div>
+                <span class="destination-price">{{ destination.price }} $</span>
+              </div>
+            </article>
+          }
+        </div>
+        <button class="travel-button" type="button" (click)="messageService.addMessage('Вы просматриваете популярные направления.', MessageType.Info)">Рейтинг направлений</button>
+      </div>
+    </section>
+
+    <section class="blog-section" aria-labelledby="blog-title">
+      <div class="travel-container">
+        <p class="travel-eyebrow">делимся впечатлениями</p>
+        <h2 id="blog-title" class="travel-heading">Блог о путешествиях</h2>
+        <div class="blog-grid">
+          @for (article of articles; track article.title) {
+            <article class="blog-card">
+              <img [src]="'https://images.unsplash.com/' + article.image + '?auto=format&fit=crop&w=500&q=85'" [alt]="article.title" loading="lazy" />
+              <div class="blog-copy">
+                <h3>{{ article.title }}</h3>
+                <p>{{ article.description }}</p>
+                <div class="blog-footer">
+                  <time datetime="2023-04-01">{{ article.date }}</time>
+                  <button type="button" (click)="messageService.addMessage('Статья «' + article.title + '» пока недоступна.', MessageType.Warning)">читать статью</button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+        <button class="travel-button" type="button" (click)="messageService.addMessage('Все доступные материалы уже показаны.', MessageType.Success)">Другие материалы</button>
+      </div>
+    </section>
   </main>
 }
+
+<div class="message-list" aria-live="polite" aria-relevant="additions">
+  @for (message of messageService.messages(); track message.id) {
+    <ng-container [ngTemplateOutlet]="messageTemplate" [ngTemplateOutletContext]="{ $implicit: message }" />
+  }
+</div>
+
+<ng-template #messageTemplate let-message>
+  <div class="message" [class]="'message message-' + message.type">
+    <span class="message-icon" aria-hidden="true">
+      @switch (message.type) {
+        @case (MessageType.Success) { ✓ }
+        @case (MessageType.Error) { ! }
+        @case (MessageType.Warning) { ! }
+        @case (MessageType.Info) { i }
+      }
+    </span>
+    <p>{{ message.text }}</p>
+    <button type="button" aria-label="Закрыть сообщение" (click)="messageService.closeMessage(message.id)">×</button>
+  </div>
+</ng-template>
