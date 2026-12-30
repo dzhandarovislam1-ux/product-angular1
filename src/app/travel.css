@@ -1,0 +1,53 @@
+.destinations-section, .blog-section { padding: 80px 24px 100px; color: #18121e; }
+.blog-section { background: #f3f5f4; }
+.travel-container { max-width: 1180px; margin: 0 auto; }
+.travel-eyebrow { margin: 0 0 8px; text-align: center; color: #b88b18; font-size: 24px; line-height: 1.4; }
+.travel-heading { margin: 0 0 50px; text-align: center; font-size: 32px; line-height: 1.2; }
+.destination-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.destination-card { position: relative; overflow: hidden; height: 500px; border-radius: 32px; background: #1a3e3e; color: white; }
+.destination-card > img { width: 100%; height: 100%; object-fit: cover; }
+.destination-rating { position: absolute; top: 50px; right: 0; padding: 8px 12px; border-radius: 4px 0 0 4px; background: rgb(255 255 255 / 75%); color: #1a3e3e; font-size: 14px; font-weight: 700; }
+.destination-rating span { color: #f2be22; }
+.destination-caption { position: absolute; bottom: 0; inset-inline: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 24px 20px; background: rgb(20 40 40 / 45%); backdrop-filter: blur(6px); }
+.destination-caption h3 { margin: 0 0 4px; font-size: 24px; }
+.destination-caption p { margin: 0; font-size: 13px; }
+.destination-price { flex-shrink: 0; border-radius: 4px; padding: 8px 12px; background: rgb(255 255 255 / 25%); font-size: 20px; font-weight: 700; }
+.travel-button { display: block; margin: 50px auto 0; border: 0; border-radius: 4px; padding: 16px 36px; background: #1a3e3e; color: white; font: inherit; cursor: pointer; }
+.travel-button:hover { background: #285b58; }
+.blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+.blog-card { display: flex; gap: 24px; min-width: 0; padding: 16px; border-radius: 10px; background: #fff; }
+.blog-card > img { width: 40%; height: 280px; object-fit: cover; border-radius: 6px; }
+.blog-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; padding-block: 16px; }
+.blog-copy h3 { margin: 0 0 20px; font-size: 24px; line-height: 1.3; }
+.blog-copy > p { margin: 0 0 24px; font-size: 14px; line-height: 1.5; }
+.blog-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: auto; font-size: 14px; }
+.blog-footer time { color: #b88b18; }
+.blog-footer button { border: 0; padding: 0; background: none; color: #1a3e3e; font: inherit; font-weight: 700; cursor: pointer; }
+.blog-footer button:hover { text-decoration: underline; }
+.message-list { position: fixed; z-index: 20; top: 24px; right: 24px; display: grid; gap: 12px; width: min(380px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; }
+.message { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid currentColor; border-left-width: 5px; border-radius: 8px; background: #fff; box-shadow: 0 4px 16px #0002; color: #2265a3; }
+.message-success { color: #247347; }
+.message-error { color: #b52e35; }
+.message-warning { color: #916600; }
+.message p { flex: 1; margin: 0; color: #202b2b; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.message-icon { display: grid; place-items: center; flex: 0 0 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; font-weight: 700; }
+.message button { flex: 0 0 28px; height: 28px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+@media (max-width: 1050px) {
+  .destination-caption { padding: 18px 12px; }
+  .destination-caption h3, .blog-copy h3 { font-size: 20px; }
+  .destination-price { font-size: 16px; padding: 8px; }
+  .blog-card { gap: 16px; }
+}
+@media (max-width: 800px) {
+  .destinations-section, .blog-section { padding: 56px 20px; }
+  .travel-eyebrow { font-size: 18px; }
+  .travel-heading { font-size: 26px; margin-bottom: 32px; }
+  .destination-grid, .blog-grid { grid-template-columns: 1fr; }
+  .destination-card { height: 450px; }
+  .travel-button { margin-top: 32px; }
+  .message-list { top: 16px; right: 16px; }
+}
+@media (max-width: 420px) {
+  .blog-card { flex-direction: column; }
+  .blog-card > img { width: 100%; height: 220px; }
+}

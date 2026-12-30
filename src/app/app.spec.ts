@@ -125,7 +125,7 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
 
     expect(localStorage.getItem('visitCount')).toBe('3');
-    expect(Number.isNaN(Date.parse(localStorage.getItem('lastVisitDate') ?? ''))).toBe(false);
+    expect(Number.isNaN(Date.parse(JSON.parse(localStorage.getItem('lastVisitDate') ?? 'null')))).toBe(false);
     fixture.destroy();
   });
 
